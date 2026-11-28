@@ -3,6 +3,8 @@ package estruturaDeDados.minhaArvoreB;
 
 import objetos.corpoCeleste.CorpoCeleste;
 
+import java.util.ArrayList;
+
 public class MinhaArvoreB {
 
     Pagina raiz;
@@ -63,4 +65,32 @@ public class MinhaArvoreB {
         System.out.printf("║Altura: %d\n", this.altura);
         System.out.printf("║Numero de Splits: %d\n", this.numSplit);
     }
+
+    public void retornarValores(Pagina raiz, int minimo, int maximo, ArrayList<CorpoCeleste> lista){
+        if(raiz == null){
+            return;
+        }
+
+        int i = 0;
+
+        while(i < raiz.numChaves){
+            int valor = raiz.chaves[i].corpoCeleste.getSideralOrbit().intValue();
+
+            if(valor >= minimo){
+                retornarValores(raiz.filho[i],minimo,maximo,lista);
+            }
+
+            if(valor >= minimo && valor <= maximo){
+                lista.add(raiz.chaves[i].corpoCeleste);
+            }
+
+            if(valor > maximo){
+                return;
+            }
+
+            i++;
+        }
+        retornarValores(raiz.filho[i],minimo,maximo,lista);
+    }
+
 }

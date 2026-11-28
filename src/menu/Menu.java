@@ -447,7 +447,7 @@ public class Menu {
         int quantidadeViagens;
         double retornoAtual = 0;
 
-        System.out.print("BEM VINDO AO PLANEJAMENTO DA MISSAO\n\n");
+        System.out.print("BEM VINDO AO PLANEJAMENTO DA MISSAO(Algoritmo Guloso)\n\n");
 
         System.out.print("Digite a quantidade de viagens: ");
         quantidadeViagens = sc.nextInt();
@@ -466,5 +466,42 @@ public class Menu {
         System.out.print("\nRESULTADO MISSAO\n\n");
         System.out.printf("Retorno obtido: %f\n", retornoAtual);
         System.out.printf("Numero de paradas: %d\n", quantidadeViagens);
+    }
+
+    public static void planejamentoMissaoDp(Scanner sc, MinhaArvoreB arvoreB){
+        ArrayList<CorpoCeleste> lista = new ArrayList<>();
+        int minimo,maximo,capacidade;
+
+        System.out.print("\nBEM VINDO AO PLANEJAMENTO DA MISSAO(Programacao Dinamica)\n\n");
+
+        System.out.print("Digite o valor minimo para orbita sideral(peso): ");
+        minimo = sc.nextInt();
+
+        System.out.print("Digite o valor maximo para orbita sideral(peso): ");
+        maximo = sc.nextInt();
+
+        System.out.print("Digite a capacidade: ");
+        capacidade = sc.nextInt();
+
+        arvoreB.retornarValores(arvoreB.getRaiz(),minimo,maximo,lista);
+
+        int n = lista.size();
+
+        int[][] dp = new int[n + 1][capacidade + 1];
+
+        for(int i = 1; i <= n; i++){
+            int peso = Math.abs(lista.get(i - 1).getSideralOrbit().intValue());
+            int recompensa = lista.get(i - 1).getRecompensa();
+
+            for(int j = 0; j <= capacidade; j++){
+                dp[i][j] = dp[i - 1][j];
+
+                if(peso <= j){
+                    dp[i][j] = Math.max(dp[i][j],dp[i - 1][j - peso] + recompensa);
+                }
+            }
+        }
+
+        System.out.printf("Maior recompensa: %d\n", dp[n][capacidade]);
     }
 }

@@ -56,6 +56,7 @@ public class ParsingJson {
             corpoCeleste.setSideralRotation(body.getDouble("sideralRotation"));
             corpoCeleste.setAvgTemp(body.getInt("avgTemp"));
             corpoCeleste.setBodyType(body.getString("bodyType"));
+            corpoCeleste.setRecompensa();
 
             hashMap.inserir(corpoCeleste);
             trie.inserir(corpoCeleste.getName());

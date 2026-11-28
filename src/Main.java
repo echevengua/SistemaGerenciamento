@@ -28,8 +28,9 @@ public class Main {
             System.out.print("3. Consulta dos Dados\n");
             System.out.print("4. Imprimir informacoes tabela hash\n");
             System.out.print("5. Imprimir inforfacoes arvoreB\n");
-            System.out.print("6. Planejamento Missao\n");
-            System.out.print("7. Sair\n");
+            System.out.print("6. Planejamento Missao(Algoritmo Guloso)\n");
+            System.out.print("7. Planejamento Missao(Programacao Dinamica)\n");
+            System.out.print("8. Sair\n");
 
             System.out.print("Escolha sua opcao: ");
             opcao = sc.nextInt();
@@ -60,6 +61,10 @@ public class Main {
 
                     break;
                 case 7:
+                    Menu.planejamentoMissaoDp(sc,arvoreB);
+
+                    break;
+                case 8:
                     sc.close();
                     System.out.print("SAINDO DO SISTEMA...\n");
                     System.exit(0);
