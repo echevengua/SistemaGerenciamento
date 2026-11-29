@@ -93,6 +93,45 @@ public class MinhaTrie {
         }
     }
 
+    public boolean verificarCorpoCeleste(String conteudo){
+        Nodo aux = this.raiz;
+        char caracter;
+        int indice;
+
+        for(int i = 0;i < conteudo.length();i++){
+            caracter = Character.toLowerCase(conteudo.charAt(i));
+            indice = Character.toLowerCase(conteudo.charAt(i)) - 'a';
+
+            if(indice < 0 || indice > 25){
+                if(caracter == '/'){
+                    indice = 26;
+                }else if(caracter == '('){
+                    indice = 27;
+                }else if(caracter == ')'){
+                    indice = 28;
+                }else if(caracter == ' '){
+                    indice = 29;
+                }else{
+                    caracter = '#';
+                    indice = 30;
+                }
+            }
+
+            if(aux.proximo[indice] == null){
+
+                return false;
+            }else{
+                aux = aux.proximo[indice];
+            }
+        }
+
+        if(aux.fimDePalavra > 0){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
     private int percorrer(Nodo atual, String palavra, int nosVisitados) {
         if (atual.fimDePalavra > 0) {
             System.out.print(palavra + " Nos Visitados: " + nosVisitados + "\n");

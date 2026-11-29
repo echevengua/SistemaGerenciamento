@@ -1,6 +1,7 @@
 import estruturaDeDados.MeuHashMap.MeuHashMap;
 import estruturaDeDados.minhaArvoreB.MinhaArvoreB;
 import estruturaDeDados.minhaTrie.MinhaTrie;
+import grafos.Implementacao;
 import menu.Menu;
 import obtencaoDados.HttpBodiesService;
 import obtencaoDados.ParsingJson;
@@ -30,7 +31,8 @@ public class Main {
             System.out.print("5. Imprimir inforfacoes arvoreB\n");
             System.out.print("6. Planejamento Missao(Algoritmo Guloso)\n");
             System.out.print("7. Planejamento Missao(Programacao Dinamica)\n");
-            System.out.print("8. Sair\n");
+            System.out.print("8. Menu Grafos\n");
+            System.out.print("9. Sair\n");
 
             System.out.print("Escolha sua opcao: ");
             opcao = sc.nextInt();
@@ -65,6 +67,11 @@ public class Main {
 
                     break;
                 case 8:
+                    Implementacao implementacao = new Implementacao();
+                    implementacao.menuGrafos(sc,trie);
+
+                    break;
+                case 9:
                     sc.close();
                     System.out.print("SAINDO DO SISTEMA...\n");
                     System.exit(0);
