@@ -1,0 +1,33 @@
+La Terre
+Jupiter
+300
+Jupiter
+V#nus
+400
+V#nus
+Mars
+150
+Mars
+Neptune
+500
+Neptune
+La Terre
+400
+Jupiter
+Puck
+40
+Puck
+Euporie
+30
+Euporie
+Skathi
+20
+Skathi
+Albiorix
+60
+Albiorix
+Kari
+70
+Kari
+Puck
+10
