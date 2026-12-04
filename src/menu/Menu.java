@@ -489,15 +489,15 @@ public class Menu {
 
         int[][] dp = new int[n + 1][capacidade + 1];
 
-        for(int i = 1; i <= n; i++){
-            int peso = Math.abs(lista.get(i - 1).getSideralOrbit().intValue());
+        for(int i = 1;i <= n;i++){
+            int peso = lista.get(i - 1).getSideralOrbit().intValue();
             int recompensa = lista.get(i - 1).getRecompensa();
 
-            for(int j = 0; j <= capacidade; j++){
-                dp[i][j] = dp[i - 1][j];
-
-                if(peso <= j){
-                    dp[i][j] = Math.max(dp[i][j],dp[i - 1][j - peso] + recompensa);
+            for(int j = 0;j <= capacidade;j++){
+                if(peso > j){
+                    dp[i][j] = dp[i-1][j];
+                }else{
+                    dp[i][j] = Math.max(dp[i-1][j],dp[i-1][j-peso] + recompensa);
                 }
             }
         }
