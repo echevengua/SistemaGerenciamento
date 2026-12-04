@@ -1,5 +1,7 @@
 package obtencaoDados;
 
+import estruturaDeDados.minhaArvoreB.MinhaArvoreB;
+import estruturaDeDados.minhaTrie.MinhaTrie;
 import objetos.corpoCeleste.CorpoCeleste;
 import objetos.corpoCeleste.Mass;
 import objetos.corpoCeleste.Vol;
@@ -11,7 +13,7 @@ import java.io.IOException;
 
 public class ParsingJson {
 
-    public void parsingCorpoCeleste(MeuHashMap hashMap,String jsonString){
+    public void parsingCorpoCeleste(MeuHashMap hashMap, MinhaTrie trie, MinhaArvoreB arvoreB, String jsonString){
         JSONObject jsonObject = new JSONObject(jsonString);
 
         JSONArray bodies = jsonObject.getJSONArray("bodies");
@@ -54,8 +56,11 @@ public class ParsingJson {
             corpoCeleste.setSideralRotation(body.getDouble("sideralRotation"));
             corpoCeleste.setAvgTemp(body.getInt("avgTemp"));
             corpoCeleste.setBodyType(body.getString("bodyType"));
+            corpoCeleste.setRecompensa();
 
             hashMap.inserir(corpoCeleste);
+            trie.inserir(corpoCeleste.getName());
+            arvoreB.inserir(corpoCeleste);
         }
     }
 

@@ -1,5 +1,6 @@
 package objetos.corpoCeleste;
 
+
 public class CorpoCeleste {
     private String id;
     private String name;
@@ -12,6 +13,7 @@ public class CorpoCeleste {
     private Double sideralRotation;
     private int avgTemp;
     private String bodyType;
+    private int recompensa;
 
     public CorpoCeleste(){
         this.mass = new Mass();
@@ -20,6 +22,10 @@ public class CorpoCeleste {
 
     public String getId(){
         return id;
+    }
+
+    public String getName(){
+        return name;
     }
 
     public String getBodyType(){
@@ -104,6 +110,22 @@ public class CorpoCeleste {
 
     public void setBodyType(String bodyType){
         this.bodyType = bodyType;
+    }
+
+    public void setRecompensa(){
+        if(this.density == 0){
+            recompensa = 5;
+        }else if(this.density > 0 && this.density <= 1){
+            recompensa = 10;
+        }else if(this.density > 1 && this.density <= 3){
+            recompensa = 25;
+        }else{
+            recompensa = 50;
+        }
+    }
+
+    public int getRecompensa(){
+        return this.recompensa;
     }
 
     public void imprimirDados(){
