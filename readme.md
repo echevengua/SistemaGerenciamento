@@ -1,6 +1,6 @@
 # Sistema de Gerenciamento e Planejamento de Missões Espaciais
 
-A humanidade avança em busca de novos horizontes em nosso sistema solar. Mecanismos são necessários para exploração, viagens e gestão de recursos. O sistema fictício proposto busca contribuir para esta causa, com planejamento de missões, coleta de dados e planejamento de deslocamentos.
+A humanidade avança em busca de novos horizontes em nosso sistema solar. Mecanismos são necessários para a exploração, viagens e gestão de recursos. O sistema fictício proposto busca contribuir para esta causa, com planejamento de missões, coleta de dados e planejamento de deslocamentos.
 
 # Requisitos para Compilação e Execução (Ubuntu Linux)
 
@@ -24,6 +24,12 @@ java 21.0.12.1 2026-08-18 LTS
 Java(TM) SE Runtime Environment (build 21.0.12.1+1-LTS-4)
 Java HotSpot(TM) 64-Bit Server VM (build 21.0.12.1+1-LTS-4, mixed mode, sharing)
 ```
+
+## Rodar no VsCode
+
+- Instalar a extensão "Extension Pack for Java"
+- Fazer o link das bibliotecas se necessário
+- Rodar o código
 
 # Arquitetura do Sistema
 
@@ -83,7 +89,7 @@ Para cada corpo celeste presente no sistema, o atributo nome do mesmo é armazen
 - buscar prefixo O(n+m)
 - verificar presença de corpo celeste O(n)
 
-# Problema de Programacao Dinâmica
+# Problema de Programação Dinâmica
 
 ## Formulação do Problema
 
